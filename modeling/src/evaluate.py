@@ -13,6 +13,7 @@ if str(BASE) not in sys.path:
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
+from statsmodels.tsa.arima.model import ARIMA
 
 from modeling.src.features import build_feature_matrix
 from modeling.src.models import (
@@ -73,7 +74,7 @@ def run_protocol_a(df_data, lookback=12, horizon=1, feature_set="set_c_completa"
     predictions_dict = {
         "fecha_target": meta_test["target_date"].dt.strftime("%Y-%m-%d").values,
         "y_real": y_test,
-        "Naive_LastValue": naive_preds
+        "LastValue_Naive": naive_preds
     }
     
     # 1. Last Value
