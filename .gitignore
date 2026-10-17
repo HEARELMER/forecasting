@@ -1,0 +1,9 @@
+__pycache__/clean_data.cpython-314.pyc
+__pycache__/convert.cpython-314.pyc
+data/raw/DATA_VBP.xlsx
+data/raw/PRECIO_CHACRA.xlsx
+data/raw/reporte.xls
+data/raw/reporte.xlsx
+data/raw/SISAGRI.xlsx
+data/raw/SISAP.xlsx
+data/interim/SISAGRI.csv
