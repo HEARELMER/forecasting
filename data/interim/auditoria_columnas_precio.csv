@@ -1,0 +1,8 @@
+fuente,columna,faltantes_originales,no_numericos,ceros,negativos,minimo_original,maximo_original
+lima,precio_prom,0,0,0,0,0.4,2.7
+ayacucho,precio_prom_mayorista,1,0,0,0,0.3,6
+ayacucho,precio_prom_minorista,17,0,0,0,0.6,7.2
+junin,precio_prom_mayorista,6,0,0,0,0.35,217.5
+junin,precio_prom_minorista,20,0,0,0,0.6,3.57
+huanuco,precio_prom_mayorista,0,0,0,0,0.39,2.53
+huanuco,precio_prom_minorista,5,0,0,0,0.8,3.5

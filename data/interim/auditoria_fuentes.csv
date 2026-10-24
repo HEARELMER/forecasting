@@ -1,0 +1,5 @@
+fuente,inicio,fin,filas,fechas_unicas,duplicados_exactos,fechas_repetidas_no_identicas,fechas_faltantes_originales,dias_calendario,dias_sin_registro,precios_validos,discrepancias_csv_reporte,dias_sin_precio_valido
+lima,2015-01-02,2026-10-24,4286,4286,0,0,0,4314,28,4286,0,28
+ayacucho,2015-01-05,2026-10-16,1272,1272,0,0,0,4303,3031,1267,4,3036
+junin,2015-01-05,2026-10-23,1408,1408,0,0,0,4310,2902,1402,0,2908
+huanuco,2015-01-05,2026-10-23,1678,1678,0,0,0,4310,2632,1678,0,2632

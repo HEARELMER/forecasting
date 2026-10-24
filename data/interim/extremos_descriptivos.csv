@@ -1,0 +1,93 @@
+fuente,fecha,precio_original_numerico,unidad_original,precio_normalizado_kg
+lima,2015-01-02,2.44,kg (confirmación del usuario),2.44
+lima,2015-12-29,2.23,kg (confirmación del usuario),2.23
+lima,2015-12-30,2.23,kg (confirmación del usuario),2.23
+lima,2015-12-31,2.25,kg (confirmación del usuario),2.25
+lima,2016-01-02,2.44,kg (confirmación del usuario),2.44
+lima,2016-01-03,2.39,kg (confirmación del usuario),2.39
+lima,2016-01-04,2.34,kg (confirmación del usuario),2.34
+lima,2016-01-05,2.26,kg (confirmación del usuario),2.26
+lima,2016-01-06,2.25,kg (confirmación del usuario),2.25
+lima,2016-01-07,2.25,kg (confirmación del usuario),2.25
+lima,2016-01-08,2.25,kg (confirmación del usuario),2.25
+lima,2022-09-28,2.36,kg (confirmación del usuario),2.36
+lima,2022-09-29,2.35,kg (confirmación del usuario),2.35
+lima,2022-09-30,2.34,kg (confirmación del usuario),2.34
+lima,2022-10-01,2.34,kg (confirmación del usuario),2.34
+lima,2022-10-02,2.34,kg (confirmación del usuario),2.34
+lima,2022-10-03,2.35,kg (confirmación del usuario),2.35
+lima,2022-10-04,2.35,kg (confirmación del usuario),2.35
+lima,2022-10-05,2.43,kg (confirmación del usuario),2.43
+lima,2022-10-06,2.4,kg (confirmación del usuario),2.4
+lima,2022-10-07,2.25,kg (confirmación del usuario),2.25
+lima,2022-10-08,2.2,kg (confirmación del usuario),2.2
+lima,2022-10-09,2.2,kg (confirmación del usuario),2.2
+lima,2022-12-20,2.2,kg (confirmación del usuario),2.2
+lima,2023-01-20,2.23,kg (confirmación del usuario),2.23
+lima,2023-01-21,2.2,kg (confirmación del usuario),2.2
+lima,2023-01-22,2.2,kg (confirmación del usuario),2.2
+lima,2023-01-24,2.23,kg (confirmación del usuario),2.23
+lima,2024-08-12,2.25,kg (confirmación del usuario),2.25
+lima,2024-08-13,2.3,kg (confirmación del usuario),2.3
+lima,2026-03-20,2.2,kg (confirmación del usuario),2.2
+lima,2026-03-21,2.23,kg (confirmación del usuario),2.23
+lima,2026-03-22,2.23,kg (confirmación del usuario),2.23
+lima,2026-03-23,2.33,kg (confirmación del usuario),2.33
+lima,2026-03-24,2.23,kg (confirmación del usuario),2.23
+lima,2026-03-27,2.28,kg (confirmación del usuario),2.28
+lima,2026-03-28,2.28,kg (confirmación del usuario),2.28
+lima,2026-03-29,2.28,kg (confirmación del usuario),2.28
+lima,2026-03-31,2.2,kg (confirmación del usuario),2.2
+lima,2026-09-18,2.48,kg (confirmación del usuario),2.48
+lima,2026-09-19,2.5,kg (confirmación del usuario),2.5
+lima,2026-09-20,2.5,kg (confirmación del usuario),2.5
+lima,2026-09-21,2.6,kg (confirmación del usuario),2.6
+lima,2026-09-22,2.7,kg (confirmación del usuario),2.7
+lima,2026-09-23,2.7,kg (confirmación del usuario),2.7
+lima,2026-09-24,2.63,kg (confirmación del usuario),2.63
+lima,2026-09-25,2.54,kg (confirmación del usuario),2.54
+lima,2026-09-26,2.51,kg (confirmación del usuario),2.51
+lima,2026-09-27,2.51,kg (confirmación del usuario),2.51
+lima,2026-09-28,2.53,kg (confirmación del usuario),2.53
+lima,2026-09-29,2.33,kg (confirmación del usuario),2.33
+lima,2026-09-30,2.33,kg (confirmación del usuario),2.33
+lima,2026-10-05,2.23,kg (confirmación del usuario),2.23
+lima,2026-10-06,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-07,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-09,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-10,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-11,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-12,2.23,kg (confirmación del usuario),2.23
+lima,2026-10-13,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-14,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-15,2.23,kg (confirmación del usuario),2.23
+lima,2026-10-16,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-17,2.2,kg (confirmación del usuario),2.2
+lima,2026-10-18,2.2,kg (confirmación del usuario),2.2
+ayacucho,2022-12-21,6,Kilogramo,6
+ayacucho,2022-12-28,6,Kilogramo,6
+ayacucho,2023-01-09,4.5,Kilogramo,4.5
+ayacucho,2023-01-23,4.5,Kilogramo,4.5
+ayacucho,2023-01-25,3.5,Kilogramo,3.5
+ayacucho,2026-03-30,3.5,Kilogramo,3.5
+ayacucho,2026-10-02,2.8,Kilogramo,2.8
+ayacucho,2026-10-05,2.8,Kilogramo,2.8
+junin,2022-10-05,3,Kilogramo,3
+junin,2022-10-07,3,Kilogramo,3
+junin,2022-10-10,2.57,Kilogramo,2.57
+junin,2022-10-12,2.6,Kilogramo,2.6
+huanuco,2022-10-03,2.43,Kilogramo,2.43
+huanuco,2022-10-05,2.4,Kilogramo,2.4
+huanuco,2022-12-14,2.37,Kilogramo,2.37
+huanuco,2022-12-16,2.4,Kilogramo,2.4
+huanuco,2024-08-14,2.33,Kilogramo,2.33
+huanuco,2024-08-16,2.38,Kilogramo,2.38
+huanuco,2024-08-19,2.47,Kilogramo,2.47
+huanuco,2024-08-21,2.43,Kilogramo,2.43
+huanuco,2024-08-23,2.4,Kilogramo,2.4
+huanuco,2026-03-25,2.45,Kilogramo,2.45
+huanuco,2026-03-27,2.53,Kilogramo,2.53
+huanuco,2026-03-30,2.39,Kilogramo,2.39
+huanuco,2026-09-18,2.33,Kilogramo,2.33
+huanuco,2026-09-21,2.43,Kilogramo,2.43
+huanuco,2026-09-23,2.5,Kilogramo,2.5
