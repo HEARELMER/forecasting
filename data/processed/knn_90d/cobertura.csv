@@ -1,0 +1,13 @@
+version,segmento,region,dias,observados,cobertura_original_pct,imputados,faltantes_restantes
+desarrollo,train_interno,ayacucho,2768,915,33.05635838150289,1833,20
+desarrollo,train_interno,junin,2768,929,33.562138728323696,1819,20
+desarrollo,train_interno,huanuco,2768,1107,39.99277456647399,1641,20
+desarrollo,validacion,ayacucho,688,184,26.744186046511626,503,1
+desarrollo,validacion,junin,688,224,32.55813953488372,463,1
+desarrollo,validacion,huanuco,688,254,36.91860465116279,433,1
+final,train_final,ayacucho,3456,1099,31.79976851851852,2336,21
+final,train_final,junin,3456,1153,33.36226851851852,2282,21
+final,train_final,huanuco,3456,1361,39.38078703703704,2074,21
+final,test,ayacucho,858,168,19.58041958041958,690,0
+final,test,junin,858,249,29.02097902097902,609,0
+final,test,huanuco,858,317,36.946386946386944,541,0

@@ -1,0 +1,5 @@
+segmento,ventanas,primera_emision,ultima_emision,objetivos_observados,objetivos_ausentes,entradas_hist_ausentes
+train_interno,2498,2015-07-01,2022-05-02,222722,2098,13286
+validacion,599,2022-07-31,2024-03-20,53730,180,900
+train_final,3186,2015-07-01,2024-03-20,284462,2278,14186
+test,769,2024-06-18,2026-07-26,69210,0,0
