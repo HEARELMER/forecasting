@@ -1,0 +1,88 @@
+{
+  "modelo": "XGBoost directo compartido entre horizontes",
+  "base": {
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "device": "cpu",
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "max_bin": 128,
+    "n_jobs": 6,
+    "random_state": 20261028,
+    "reg_lambda": 1.0
+  },
+  "seleccion": {
+    "A": {
+      "max_depth": 3,
+      "n_estimators": 44
+    },
+    "B": {
+      "max_depth": 3,
+      "n_estimators": 70
+    }
+  },
+  "candidatos_max_depth": [
+    3,
+    5
+  ],
+  "limite_arboles": 800,
+  "parada_temprana": 40,
+  "criterio": "MAE agregado de validación; desempate por árboles y profundidad",
+  "historial_dias": 180,
+  "lags": [
+    1,
+    2,
+    3,
+    7,
+    14,
+    30,
+    60,
+    90,
+    180
+  ],
+  "ventanas_resumen": [
+    7,
+    30,
+    90,
+    180
+  ],
+  "horizonte_dias": 90,
+  "grupos": {
+    "A": "Lima + calendario",
+    "B": "A + precios regionales"
+  },
+  "escalado": false,
+  "semilla": 20261028,
+  "emision": "cierre D; precios hasta D-1; objetivos D+1 a D+90",
+  "disponibilidad": "supuesto provisional, horarios pendientes de verificar",
+  "evaluacion": "origen móvil diario; modelos sin reentrenar durante test",
+  "limitacion_validacion": "KNN y XGBoost se seleccionan en la misma validación; error de validación es de selección, no estimación independiente",
+  "versiones": {
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "hardware": {
+    "plataforma": "Linux-7.3.0-5-cachyos-x86_64-with-glibc2.44",
+    "procesador": "x86_64",
+    "hilos": 6
+  },
+  "huellas_entradas": {
+    "auditoria_vecinos.csv": "33197579f55978d11a151a9d705851f958b7d1df2b09fd339e7d69a084eb1f2f",
+    "cobertura.csv": "dce3785ddc12b486b89a5dbb69ccf376cd66d6d0bc9d8afc71b889759b32f0aa",
+    "configuracion.json": "0f8e053b1cfe118d149a20ba095f5737692522f3a07a2b753bb51c09e1c827e9",
+    "diario_desarrollo.csv": "7574000c0de394174e7a84b3c5dab9c8e9fa0a9ed02a0c334cb1e2c4e0191f8f",
+    "diario_final.csv": "d35bf8497f96a24e028666b13a0fb83ae77d3838ca970ac8ab35a858635ce098",
+    "reconstruccion_validacion.csv": "655e2fae630214eb11f6111d1b11750b1aca29a1fc2e67ff6b18f7152af34066",
+    "resumen_ventanas.csv": "23e83d8eae016b1862d006c1950a94f0a71670c407d6834fe290da32bbf86270",
+    "seleccion_k.csv": "1c5cacc4c90bf6a08378fef18c498a4be486f06245935829e01adf4d52ff283a",
+    "valores_ocultados.csv": "98f5e41dcb090d1f32b230d2c65d144c59623ea821e3f1c888520aff8e093c0b",
+    "ventanas_test.npz": "1579bf38fcf23890e4c25d9513e4c3ba3d3eb220efff01d27794a0bd42e7cdb9",
+    "ventanas_train_final.npz": "fc7c5df9324e467eddb4f8cd658eec146ad634cfe1e35943ea6f10104bb110f6",
+    "ventanas_train_interno.npz": "229d431df1c1eced7947bb0892721df8248fc52f9676897da08d64f52b10022b",
+    "ventanas_validacion.npz": "469c2dbd64588afc1126f7c53e98222255b565f007b0d78d14e6a14564ed248b"
+  }
+}
