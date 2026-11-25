@@ -1,0 +1,24 @@
+{
+  "estado": "DIAGNOSTICO_COMPLETO_SELECCION_PENDIENTE",
+  "filas_filtradas": 12897,
+  "distritos": 286,
+  "registros_exactos_duplicados": 0,
+  "filas_en_claves_repetidas": 7234,
+  "claves_repetidas": 2098,
+  "claves_repetidas_produccion_distinta": 688,
+  "produccion_vacios": 0,
+  "produccion_ceros": 8170,
+  "produccion_problemas_numericos": 0,
+  "produccion_negativos": 0,
+  "distritos_12_meses": 94,
+  "distritos_incompletos": 192,
+  "identificadores_invalidos": 0,
+  "umbral": 0.7,
+  "zonas_seleccionadas": 0,
+  "pendientes": [
+    "Identificador de sector/subdivisión o versión de registro y regla documental para claves repetidas",
+    "Catálogo que establezca exclusividad/jerarquía entre papa total, color, mejorada y nativa",
+    "Unidad de PRODUCCION y procedencia de esta exportación",
+    "Completar o documentar meses ausentes sin convertirlos en cero; confirmar universo distrital de referencia"
+  ]
+}

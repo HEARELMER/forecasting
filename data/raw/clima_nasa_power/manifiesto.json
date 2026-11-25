@@ -1,0 +1,670 @@
+{
+ "parametros": "PRECTOTCORR,T2M,T2M_MAX,T2M_MIN",
+ "inicio": "20150101",
+ "fin": "20261024",
+ "comunidad": "AG",
+ "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+ "centroides_sha256": "6a2cde8fb82e336285da4d684241450e8a36630e42799652c8d72b596ec252e4",
+ "archivos": [
+  {
+   "archivo": "050105_CHIARA.json",
+   "ubigeo": "050105",
+   "sha256": "01d02ebe97e912c7f892ae5b6d6e266502115219526a3832b106cfc0d76f2e24",
+   "bytes": 278670,
+   "lat_consulta": -13.2727777777778,
+   "lon_consulta": -74.2058333333333,
+   "lat_celda_api": -13.273,
+   "lon_celda_api": -74.206,
+   "elevacion_api": 3868.23,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050102_ACOCRO.json",
+   "ubigeo": "050102",
+   "sha256": "113651e354cc81309cef59422f38f386a154f6c32dd6986ee25a20a1bd678817",
+   "bytes": 284490,
+   "lat_consulta": -13.2186111111111,
+   "lon_consulta": -74.0419444444445,
+   "lat_celda_api": -13.219,
+   "lon_celda_api": -74.042,
+   "elevacion_api": 2788.98,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050114_VINCHOS.json",
+   "ubigeo": "050114",
+   "sha256": "c25f8e1020781229f368a43cb4d9190854e65d3fb4d3f51aad11e90d4fd78537",
+   "bytes": 279471,
+   "lat_consulta": -13.2416666666667,
+   "lon_consulta": -74.3541666666667,
+   "lat_celda_api": -13.242,
+   "lon_celda_api": -74.354,
+   "elevacion_api": 3592.73,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050112_SOCOS.json",
+   "ubigeo": "050112",
+   "sha256": "33fb798a194d81e9afc669c450d42d32b94a503620a512d3a73ef3e393849ec2",
+   "bytes": 279471,
+   "lat_consulta": -13.215,
+   "lon_consulta": -74.2894444444444,
+   "lat_celda_api": -13.215,
+   "lon_celda_api": -74.289,
+   "elevacion_api": 3592.73,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050106_OCROS.json",
+   "ubigeo": "050106",
+   "sha256": "a56895839786ee729bd00cd61dc1df5d7cfdb09c36891881cd29334dd535660b",
+   "bytes": 282111,
+   "lat_consulta": -13.3905555555556,
+   "lon_consulta": -73.9155555555556,
+   "lat_celda_api": -13.391,
+   "lon_celda_api": -73.916,
+   "elevacion_api": 3246.24,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050203_LOS_MOROCHUCOS.json",
+   "ubigeo": "050203",
+   "sha256": "36306b7e1dd3872e2d815af3f85ae3dead2a0268472f82038d1a5c04fa217e8e",
+   "bytes": 278670,
+   "lat_consulta": -13.5575,
+   "lon_consulta": -74.195,
+   "lat_celda_api": -13.557,
+   "lon_celda_api": -74.195,
+   "elevacion_api": 3868.23,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050113_TAMBILLO.json",
+   "ubigeo": "050113",
+   "sha256": "e0ed880c0fa352dadaef2ea57bdf67a8ec63f46de9819896f0e139b3c7ed773c",
+   "bytes": 279470,
+   "lat_consulta": -13.1947222222222,
+   "lon_consulta": -74.1105555555555,
+   "lat_celda_api": -13.195,
+   "lon_celda_api": -74.111,
+   "elevacion_api": 3592.73,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "051108_VISCHONGO.json",
+   "ubigeo": "051108",
+   "sha256": "36b18b6c3b08057ef902d38c8e8d688ca0480bc6483f6d29482c4ba064328429",
+   "bytes": 282111,
+   "lat_consulta": -13.5891666666667,
+   "lon_consulta": -73.9952777777778,
+   "lat_celda_api": -13.589,
+   "lon_celda_api": -73.995,
+   "elevacion_api": 3246.24,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050201_CANGALLO.json",
+   "ubigeo": "050201",
+   "sha256": "2b01cf6cd371044d97cbf2911a951a115d04fbc487afe7324bf064879289e2be",
+   "bytes": 278670,
+   "lat_consulta": -13.6291666666667,
+   "lon_consulta": -74.1438888888889,
+   "lat_celda_api": -13.629,
+   "lon_celda_api": -74.144,
+   "elevacion_api": 3868.23,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "050202_CHUSCHI.json",
+   "ubigeo": "050202",
+   "sha256": "c1b39590e622442912fc1f442cc7df418649b1942c19d80f8bf556c77ea979b9",
+   "bytes": 278670,
+   "lat_consulta": -13.585,
+   "lon_consulta": -74.3516666666667,
+   "lat_celda_api": -13.585,
+   "lon_celda_api": -74.352,
+   "elevacion_api": 3868.23,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100801_PANAO.json",
+   "ubigeo": "100801",
+   "sha256": "2da60295be5669be6c3cf6e0a4d8c01222960dc4357fd6c784f15f7daba43d43",
+   "bytes": 280555,
+   "lat_consulta": -9.8975,
+   "lon_consulta": -75.9941666666667,
+   "lat_celda_api": -9.898,
+   "lon_celda_api": -75.994,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100802_CHAGLLA.json",
+   "ubigeo": "100802",
+   "sha256": "d8285c371e43e37d4becc5668b97bcbb73609444a774f483accb9a70017ea097",
+   "bytes": 287062,
+   "lat_consulta": -9.84472222222222,
+   "lon_consulta": -75.9027777777778,
+   "lat_celda_api": -9.845,
+   "lon_celda_api": -75.903,
+   "elevacion_api": 1837.96,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100113_SAN_PABLO_DE_PILLAO.json",
+   "ubigeo": "100113",
+   "sha256": "a5ecb3d6eca27b88099654fd59bff796cf5c16eeeae62493f94b2f153b866ec2",
+   "bytes": 280556,
+   "lat_consulta": -9.78638888888889,
+   "lon_consulta": -75.9994444444445,
+   "lat_celda_api": -9.786,
+   "lon_celda_api": -75.999,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100803_MOLINO.json",
+   "ubigeo": "100803",
+   "sha256": "ffcdbeb0db91c0102d623d2eff20e868033c3ab52004b1d1a88bf2b1186f288e",
+   "bytes": 280558,
+   "lat_consulta": -9.91083333333333,
+   "lon_consulta": -76.0166666666667,
+   "lat_celda_api": -9.911,
+   "lon_celda_api": -76.017,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100804_UMARI.json",
+   "ubigeo": "100804",
+   "sha256": "d037d9df80623879be550a04e134969e75b75fd1b8f02a9a0327e1d82861a274",
+   "bytes": 280556,
+   "lat_consulta": -9.86416666666667,
+   "lon_consulta": -76.0444444444444,
+   "lat_celda_api": -9.864,
+   "lon_celda_api": -76.044,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100501_LLATA.json",
+   "ubigeo": "100501",
+   "sha256": "c4fcb18eb34ca2fe910714c2fd90bfde9bf51206cc6c1805841a727aaf4c75ca",
+   "bytes": 278899,
+   "lat_consulta": -9.54972222222222,
+   "lon_consulta": -76.8186111111111,
+   "lat_celda_api": -9.55,
+   "lon_celda_api": -76.819,
+   "elevacion_api": 3766.49,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100103_CHINCHAO.json",
+   "ubigeo": "100103",
+   "sha256": "a811708e3c4fb5120a5a57e9da0111affc2160210df8cccde71cc0201af8c9dc",
+   "bytes": 280556,
+   "lat_consulta": -9.80166666666667,
+   "lon_consulta": -76.0708333333333,
+   "lat_celda_api": -9.802,
+   "lon_celda_api": -76.071,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100106_QUISQUI.json",
+   "ubigeo": "100106",
+   "sha256": "091c42ed6feddc9f4b94e6fd2a7c9af9875a812dd24ec241840099c95efd8f79",
+   "bytes": 280556,
+   "lat_consulta": -9.90472222222222,
+   "lon_consulta": -76.3925,
+   "lat_celda_api": -9.905,
+   "lon_celda_api": -76.392,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100104_CHURUBAMBA.json",
+   "ubigeo": "100104",
+   "sha256": "9bc61282db69863b68602cc78236bbce3a1ff84dfe608101772c3a4d1c841107",
+   "bytes": 280556,
+   "lat_consulta": -9.82611111111111,
+   "lon_consulta": -76.1338888888889,
+   "lat_celda_api": -9.826,
+   "lon_celda_api": -76.134,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "100112_YACUS.json",
+   "ubigeo": "100112",
+   "sha256": "683bcce7a98cbcef68cbd8ccd0e9d102da2b034fbd4ba0479d71a08cae81c4cf",
+   "bytes": 280556,
+   "lat_consulta": -9.98611111111111,
+   "lon_consulta": -76.5058333333333,
+   "lat_celda_api": -9.986,
+   "lon_celda_api": -76.506,
+   "elevacion_api": 3404.48,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120704_HUASAHUASI.json",
+   "ubigeo": "120704",
+   "sha256": "ce8546e9413de994ff6f28d2348f4c4f583e185c9344389f6e436ebe0fda7670",
+   "bytes": 279412,
+   "lat_consulta": -11.265,
+   "lon_consulta": -75.6502777777778,
+   "lat_celda_api": -11.265,
+   "lon_celda_api": -75.65,
+   "elevacion_api": 3707.41,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120504_ULCUMAYO.json",
+   "ubigeo": "120504",
+   "sha256": "aec7904f642cf60cd9c9c4c727e240f35c8b4e1109aa1793186e9e3bfe9664fd",
+   "bytes": 282332,
+   "lat_consulta": -10.9675,
+   "lon_consulta": -75.8780555555555,
+   "lat_celda_api": -10.967,
+   "lon_celda_api": -75.878,
+   "elevacion_api": 3162.11,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120706_PALCA.json",
+   "ubigeo": "120706",
+   "sha256": "c0480ddeeb9be34f1c544a666b7086d5b372118990471170eacfefe871a6669f",
+   "bytes": 279413,
+   "lat_consulta": -11.3461111111111,
+   "lon_consulta": -75.5686111111111,
+   "lat_celda_api": -11.346,
+   "lon_celda_api": -75.569,
+   "elevacion_api": 3707.41,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120708_SAN_PEDRO_DE_CAJAS.json",
+   "ubigeo": "120708",
+   "sha256": "d4d0d6fbe1041cea8fe4f03e700fcafde324faa440c1aa7428905f453afebc71",
+   "bytes": 282332,
+   "lat_consulta": -11.2491666666667,
+   "lon_consulta": -75.8627777777777,
+   "lat_celda_api": -11.249,
+   "lon_celda_api": -75.863,
+   "elevacion_api": 3162.11,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120709_TAPO.json",
+   "ubigeo": "120709",
+   "sha256": "c7bea633ce29eec17eb70423f9b75b1b3180f1533202fc76c3b67f1e834a38ee",
+   "bytes": 279412,
+   "lat_consulta": -11.3902777777778,
+   "lon_consulta": -75.5638888888889,
+   "lat_celda_api": -11.39,
+   "lon_celda_api": -75.564,
+   "elevacion_api": 3707.41,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120402_ACOLLA.json",
+   "ubigeo": "120402",
+   "sha256": "28b0ef1ddc4d93ce27cb961f2f3c42c610e57ad6d933635bedf5e11a6e3c7e10",
+   "bytes": 279413,
+   "lat_consulta": -11.7311111111111,
+   "lon_consulta": -75.5466666666667,
+   "lat_celda_api": -11.731,
+   "lon_celda_api": -75.547,
+   "elevacion_api": 3707.41,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120113_CULLHUAS.json",
+   "ubigeo": "120113",
+   "sha256": "2ee0eff08138e35d8259c3d63f40dc790aa7c2b602826da5e95e7d4c74d46792",
+   "bytes": 279068,
+   "lat_consulta": -12.2205555555556,
+   "lon_consulta": -75.1669444444445,
+   "lat_celda_api": -12.221,
+   "lon_celda_api": -75.167,
+   "elevacion_api": 3769.58,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120702_ACOBAMBA.json",
+   "ubigeo": "120702",
+   "sha256": "3c1e56a1828414fd6134dd4e3596bdd9786c0d8426d3cfbb910141b76654c5bd",
+   "bytes": 279413,
+   "lat_consulta": -11.3533333333333,
+   "lon_consulta": -75.6591666666667,
+   "lat_celda_api": -11.353,
+   "lon_celda_api": -75.659,
+   "elevacion_api": 3707.41,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120703_HUARICOLCA.json",
+   "ubigeo": "120703",
+   "sha256": "42ead84964ac507bc39d15518312a1458805c224271fe8c89b59e71a33f78f6b",
+   "bytes": 279413,
+   "lat_consulta": -11.5119444444444,
+   "lon_consulta": -75.6527777777778,
+   "lat_celda_api": -11.512,
+   "lon_celda_api": -75.653,
+   "elevacion_api": 3707.41,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  },
+  {
+   "archivo": "120134_SICAYA.json",
+   "ubigeo": "120134",
+   "sha256": "8e2087fc2280cdd4c5956ef75e1f6fccda574727f12387d0d620ed427bf096cd",
+   "bytes": 279067,
+   "lat_consulta": -12.0147222222222,
+   "lon_consulta": -75.28,
+   "lat_celda_api": -12.015,
+   "lon_celda_api": -75.28,
+   "elevacion_api": 3769.58,
+   "api": {
+    "version": "v2.10.5",
+    "name": "POWER Daily API"
+   },
+   "fuentes": [
+    "MERRA2",
+    "GEOSIT",
+    "POWER"
+   ],
+   "fill_value": -999.0,
+   "time_standard": "LST"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "archivo": "data/select/DATA_PERFIL_PRODUCTIVO/SISAGRI.csv",
+  "sha256": "bf94addd99d294d2e26028a0f5abce8bfd4f4c30bbbc61650cad3119ba8eaed7",
+  "bytes": 13077678,
+  "codificacion": "UTF-8 con BOM",
+  "separador": ",",
+  "filas": 113374,
+  "columnas": [
+    "AÑO",
+    "MES",
+    "COD_UBIGEO",
+    "DEPARTAMENTO",
+    "PROVINCIA",
+    "DISTRITO",
+    "COD_PRODUCTO",
+    "PRODUCTO",
+    "SIEMBRA",
+    "COSECHA",
+    "PRODUCCION",
+    "VERDE_ACTUAL",
+    "PRECIO_CHACRA"
+  ]
+}

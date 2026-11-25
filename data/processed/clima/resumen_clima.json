@@ -1,0 +1,16 @@
+{
+ "distritos": 30,
+ "celdas_merra2_unicas": 10,
+ "grupos_series_identicas": 12,
+ "celdas_por_region": {
+  "AYACUCHO": 2,
+  "HUANUCO": 2,
+  "JUNIN": 6
+ },
+ "faltantes": 0,
+ "filas": 129450,
+ "rango": [
+  "2015-01-01",
+  "2026-10-24"
+ ]
+}

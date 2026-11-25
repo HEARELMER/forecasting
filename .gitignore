@@ -1,9 +1,25 @@
-__pycache__/clean_data.cpython-314.pyc
-__pycache__/convert.cpython-314.pyc
-__pycache__/
+# Entorno y caché
 .venv/
-.ipynb_checkpoints/
+__pycache__/
 *.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# Secretos y configuración local
+.env
+.claude/settings.local.json
+
+# Sistema y editor
+.DS_Store
+.vscode/
+
+# Respaldos y temporales
+*.tar.gz
+*.zip
+*.tmp
+
+# Datos originales pesados o regenerables
 data/raw/DATA_VBP.xlsx
 data/raw/PRECIO_CHACRA.xlsx
 data/raw/reporte.xls
@@ -11,5 +27,15 @@ data/raw/reporte.xlsx
 data/raw/SISAGRI.xlsx
 data/raw/SISAP.xlsx
 data/interim/SISAGRI.csv
-reports/presentacion
+data/select/SISAGRI.csv
+data/raw/clima_nasa_power/*.json
+!data/raw/clima_nasa_power/manifiesto.json
+data/interim/clima/clima_distrital_diario.csv
+
+# Resultados regenerables con los notebooks 04-06
+models/
+data/processed/predicciones/
+
+# Presentaciones locales
+reports/presentacion/
 /reports/presentacion_docente/

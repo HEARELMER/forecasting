@@ -1,0 +1,20 @@
+[
+  {
+    "titulo": "Lineamientos metodológicos: Estadística agrícola (SIEA)",
+    "url": "https://siea.midagri.gob.pe/portal/media/attachments/nosotros/lineamiento/ii_estadstica_agricola.pdf",
+    "evidencia": "Contenido indexado: unidad de observación sector estadístico; página 56 describe consolidación F1 por sectores a F2 distrital y uso de SISAGRI.",
+    "limite": "Marco metodológico general; no identifica la granularidad ni versión de esta exportación. Acceso directo al PDF agotó el tiempo; se consultó contenido indexado del dominio oficial."
+  },
+  {
+    "titulo": "Producción agrícola 2023–2024, Cusco (PNDA)",
+    "url": "https://www.datosabiertos.gob.pe/dataset/producci%C3%B3n-agr%C3%ADcola-2023-2024-en-la-regi%C3%B3n-de-cusco-geragri/resource/95bcd85c-30d5-432d-afb6",
+    "evidencia": "Catálogo indexado incluye los códigos 14040090000, 14040090103 y 14040090101.",
+    "limite": "Otro territorio, periodo y exportación; no resuelve exclusividad de categorías ni unidades de nuestro CSV."
+  },
+  {
+    "titulo": "Información del usuario",
+    "url": null,
+    "evidencia": "El usuario confirmó que no dispone de diccionario o documentación de la exportación.",
+    "limite": "Unidad y significado de repeticiones sin confirmar."
+  }
+]

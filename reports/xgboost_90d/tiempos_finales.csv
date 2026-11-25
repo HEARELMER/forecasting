@@ -1,3 +1,0 @@
-grupo,segundos_entrenamiento,segundos_prediccion,filas_train,caracteristicas,max_depth,n_estimators
-A,0.20621886699882452,0.002838074000464985,284462,34,3,44
-B,0.7341417550014739,0.007127856000806787,284462,121,3,70

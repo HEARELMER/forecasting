@@ -1,0 +1,22 @@
+{
+  "origen_sha256_antes": "bf94addd99d294d2e26028a0f5abce8bfd4f4c30bbbc61650cad3119ba8eaed7",
+  "origen_sha256_despues": "bf94addd99d294d2e26028a0f5abce8bfd4f4c30bbbc61650cad3119ba8eaed7",
+  "archivos_anteriores_verificados": 669,
+  "archivos_anteriores_intactos": true,
+  "solo_2025": true,
+  "ubigeo_seis_digitos": true,
+  "grilla_distrital_12_meses": true,
+  "conflictos_sin_sumar": true,
+  "seleccion_bloqueada_correctamente": true,
+  "prueba_umbral_y_empates": "Ejemplo artificial explícito de control aprobado; no usado como resultado",
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0"
+  },
+  "python": "3.14.8",
+  "codigo_sha256": "90067724c9ee45692d91101436f321740bd1a6e863ddb712c8549ab314419d2c"
+}

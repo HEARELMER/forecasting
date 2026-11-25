@@ -1,51 +1,11 @@
-# Contexto para Codex: metodología de predicción del precio de Canchán
+# Contexto: metodología de predicción del precio de Canchán
 
-## Avance actual: NBEATSx oficial con tres semillas
+## Estado actual
 
-Se ejecutó `06_nbeatsx.ipynb`: historial de siete días, tres folds y tres semillas por
-grupo A/B. Clase oficial NeuralForecast 3.3.0, bucle PyTorch explícito para ventanas/máscaras;
-salida interna de ocho pasos que descarta D y evalúa D+1…D+7, con precios hasta D−1.
-Red pequeña identity/exogenous, bloques [2,1], MLP 64/64; hasta 600 pasos, MAE,
-normalización por ventana solo con historial. Regiones KNN k=10 sin Min–Max y solo históricas.
-MAE medio de validación: NBEATSx A aprox. 0.081808, B 0.080987, persistencia 0.082411,
-XGBoost A historial7 0.097791 S/kg. La mejora de B es pequeña y exploratoria;
-no se volvió a evaluar test ni se entrenó GRU. Reporte: `reports/nbeatsx_7d/informe.md`.
-Se guardaron los 18 checkpoints CV y seis reajustes finales, sin elegir la mejor semilla.
-
-## Avance más reciente: comparación de longitud de historial
-
-Se ejecutó `05_comparacion_historiales.ipynb`, comparando 7/14/30/60/180 días
-con Lima/calendario y horizonte de siete días, profundidad 3 y mismos ejemplos/folds.
-Siete días obtuvo el menor MAE medio de validación (aprox. 0.097791 S/kg), casi
-empatado con 60; mejora aprox. 3.3% frente a 180. Persistencia sigue mejor en esos
-folds (aprox. 0.082411 S/kg). No se volvieron a evaluar métricas ni predicciones de test.
-Se guardó el modelo elegido reajustado con todo train y 64 árboles. Informe:
-`reports/historiales_7d/informe.md`. Es selección exploratoria, sin mejora independiente demostrada.
-
-## Experimento más reciente: siete días y comparación de Min–Max
-
-El usuario autorizó reducir el horizonte a siete precios diarios (D+1…D+7), conservando
-el avance de 90 días, y comparar normalización para KNN. Historial de 180 días hasta D−1.
-Se ejecutó `04_xgboost_7dias.ipynb`: tres validaciones temporales dentro de train,
-XGBoost A/B y KNN k=10 con/sin Min–Max. El escalado no mejoró la validación media y
-se seleccionó sin escalado. La referencia de último valor superó al XGBoost en test a siete días.
-Resultados en `reports/xgboost_7d/informe.md`. Es una revisión exploratoria: este mismo
-periodo de test ya se había examinado a 90 días. No ajustar candidatos para mejorar test.
-Solo se entrenó XGBoost; no se incorporó clima ni se cambiaron raw/corte 80/20.
-
-## Actualización local: KNN y primer experimento XGBoost
-
-El resumen de preparación original más abajo describe la etapa 01, no todo el estado actual.
-Se implementaron `02_preprocesamiento_modelado.ipynb` y `03_xgboost.ipynb`.
-Horizonte acordado: 90 precios diarios D+1 a D+90, emisión al cierre D, precios hasta D−1;
-disponibilidad aún provisional. KNN temporal eligió k=10 en validación; sin Min–Max.
-Se conserva el corte original 80/20 y validación interna desde 2022-08-01.
-Entrenado únicamente XGBoost: A (Lima/calendario) y B (A/regiones), modelo directo
-compartido entre horizontes, con rezagos/resúmenes de 180 días y calendario futuro.
-Selección por MAE en validación, profundidades 3/5, hasta 800 árboles y parada temprana.
-El test ya fue evaluado: no usarlo para ajustar nuevos hiperparámetros.
-Resultados y límites en `reports/xgboost_90d/informe.md`; no se presume mejora regional.
-Clima, GRU y NBEATSx siguen pendientes. Se conservan fuentes y preparación anteriores.
+Pipeline reconstruido desde cero con salida D…D+6 y entrada D−14…D−1. Modelos: persistencia, ARIMAX, XGBoost y NBEATSx (3 semillas) en cinco escenarios (A, B, C, Cp, Ct). Código en `src/`, configuración en `configs/modelado.json`, notebooks 01–07 y resultados en `reports/resultados` y `data/processed/predicciones`.
+Los resultados anteriores (puente D+1…D+7, 90 días, etc.) se eliminaron; existe un respaldo comprimido fuera del repositorio.
+Resultado principal: ningún modelo ni escenario supera de forma consistente a la persistencia en el tramo final; el clima no aporta una mejora sostenida. El tramo final ya fue consultado varias veces.
+Pendiente: actualizar el artículo con este diseño.
 
 ## Propósito de este archivo
 
