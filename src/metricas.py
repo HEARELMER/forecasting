@@ -80,6 +80,6 @@ def tabla_articulo(pred):
     t = r.groupby(['fase', 'modelo', 'grupo', 'periodo'])[['RMSE', 'MAE', 'sMAPE', 'MASE']].mean()
     t = t.groupby(['fase', 'modelo', 'grupo']).mean()
     t['QL'] = t.MAE / 2
-    orden = {'Persistencia': 0, 'ARIMAX': 1, 'XGBoost': 2, 'NBEATSx': 3}
+    orden = {'Persistencia': 0, 'ARIMAX': 1, 'XGBoost': 2, 'XGBoost dedicado': 3, 'NBEATSx': 4}
     return t.reset_index().sort_values(['fase', 'modelo', 'grupo'], key=lambda s: s.map(orden) if s.name == 'modelo' else s,
                                         ascending=[False, True, True])

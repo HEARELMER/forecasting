@@ -66,9 +66,83 @@ def imputar_knn(d, k, corte):
     return out
 
 
+def limpiar_atipicos(d, corte, k_razon=4., k_propio=.35, ventana=5):
+    """Pasa a faltante un precio regional si a la vez (a) su razón con Lima se aleja más de k_razon desviaciones
+    robustas (MAD) de la mediana de entrenamiento y (b) difiere más de k_propio de la mediana de las últimas
+    `ventana` observaciones aceptadas de la misma región. Solo usa información anterior. Los datos originales no se alteran."""
+    out, marcados = d.copy(), []
+    lima = d.precio_lima
+    for r in REGIONES:
+        c = f'precio_{r}'
+        q = (d[c] / lima).where(d.fecha <= pd.Timestamp(corte))
+        med = q.median()
+        mad = (q - med).abs().median() * 1.4826
+        z = ((d[c] / lima) - med).abs() / mad
+        aceptados = []
+        for i in np.flatnonzero(d[c].notna().to_numpy()):
+            v = d[c].iat[i]
+            ref = np.median(aceptados[-ventana:]) if len(aceptados) >= 3 else np.nan
+            if np.isfinite(z.iat[i]) and z.iat[i] > k_razon and np.isfinite(ref) and abs(v - ref) / ref > k_propio:
+                out.iat[i, out.columns.get_loc(c)] = np.nan
+                marcados.append((r, d.fecha.iat[i], v))
+            else:
+                aceptados.append(v)
+    out.attrs['atipicos'] = marcados
+    return out
+
+
+def imputar_ultimo(d):
+    """Rellena precios regionales con el último valor observado (causal) y cuenta los días desde esa observación."""
+    out = d.copy()
+    for region in REGIONES:
+        c = f'precio_{region}'
+        obs = out[c].notna()
+        out[f'obs_{region}'] = obs.astype('int8')
+        out[c] = out[c].ffill()
+        out[f'imp_{region}'] = (~obs & out[c].notna()).astype('int8')
+        grupo = obs.cumsum()
+        out[f'dias_{region}'] = out.groupby(grupo).cumcount().where(grupo > 0, np.nan).astype(float)
+    out['obs_lima'] = out.precio_lima.notna().astype('int8')
+    return out
+
+
+def imputar_kalman(d, corte, modo):
+    """Nivel local (Kalman) por región. 'total': suavizado sobre toda la serie, como el artículo semilla (usa datos
+    futuros, con fuga de información). 'train': suavizado hasta el corte y filtro causal después."""
+    from statsmodels.tsa.statespace.structural import UnobservedComponents as UC
+    out = d.copy()
+    n = int((d.fecha <= pd.Timestamp(corte)).sum())
+    for region in REGIONES:
+        c = f'precio_{region}'
+        y = d[c].to_numpy(float)
+        params = UC(y[:n], level='local level').fit(disp=False).params
+        completo = UC(y, level='local level').smooth(params)
+        if modo == 'total':
+            nivel = completo.smoothed_state[0]
+        else:
+            nivel = np.concatenate([UC(y[:n], level='local level').smooth(params).smoothed_state[0], completo.filtered_state[0][n:]])
+        obs = np.isfinite(y)
+        out[f'obs_{region}'] = obs.astype('int8')
+        out[c] = np.where(obs, y, nivel)
+        out[f'imp_{region}'] = (~obs).astype('int8')
+        grupo = np.cumsum(obs)
+        out[f'dias_{region}'] = pd.Series(grupo).groupby(grupo).cumcount().where(grupo > 0, np.nan).astype(float).to_numpy()
+    out['obs_lima'] = out.precio_lima.notna().astype('int8')
+    return out
+
+
+def diario_limpio(corte):
+    return limpiar_atipicos(diario_base(), corte) if CFG.get('limpiar_atipicos') else diario_base()
+
+
 @lru_cache(None)
 def diario_imputado(corte):
-    return imputar_knn(diario_base(), CFG['k_knn'], corte)
+    base = diario_limpio(corte)
+    if CFG.get('imputacion', 'knn') == 'ultimo':
+        return imputar_ultimo(base)
+    if CFG.get('imputacion') in ('kalman_total', 'kalman_train'):
+        return imputar_kalman(base, corte, CFG['imputacion'].split('_')[1])
+    return imputar_knn(base, CFG['k_knn'], corte)
 
 
 def periodos():
@@ -95,11 +169,57 @@ def ventanas(d, idx):
     y = lima[futuro]
     ultimo = d.precio_lima.ffill().to_numpy(float)[idx - 1]
     return dict(
+        extra=variables_extra(d, idx),
         fecha_emision=d.fecha.to_numpy()[idx], fechas_objetivo=d.fecha.to_numpy()[futuro],
         y=y, mascara_y=np.isfinite(y), ultimo_lima=ultimo,
         lima_hist=lima[pasado], reg_hist=reg('precio')[pasado], obs_reg_hist=reg('obs')[pasado],
-        imp_reg_hist=reg('imp')[pasado], cal_hist=cal[pasado], cal_fut=cal[futuro],
+        imp_reg_hist=reg('imp')[pasado], dias_reg_hist=(reg('dias')[pasado] if 'dias_ayacucho' in d else None), cal_hist=cal[pasado], cal_fut=cal[futuro],
         clima_hist=clima().to_numpy(float)[pasado], clima_cols=list(clima().columns))
+
+
+def variables_extra(d, idx):
+    """Variables causales en D-1: medias/desviaciones móviles, spreads, lluvia acumulada y anomalía térmica."""
+    lima = d.precio_lima.ffill()
+    ult = lima.shift(1)
+    out = {'lima': {}, 'reg': {}, 'clima_p': {}, 'clima_t': {}}
+    for w in (3, 7, 14, 28):
+        out['lima'][f'lima_m{w}'] = (lima.rolling(w, min_periods=1).mean().shift(1) - ult)
+    for w in (7, 14):
+        out['lima'][f'lima_sd{w}'] = lima.rolling(w, min_periods=2).std().shift(1)
+    for r in REGIONES:
+        x = d[f'precio_{r}'].ffill()
+        out['reg'][f'spread_{r}'] = ult - x.shift(1)
+        for w in (7, 28):
+            out['reg'][f'{r}_m{w}'] = x.rolling(w, min_periods=1).mean().shift(1) - x.shift(1)
+    c = clima()
+    for col in c.columns:
+        s = c[col].reset_index(drop=True)
+        s.index = d.index
+        if col.startswith('precip'):
+            for w in (7, 14, 30):
+                out['clima_p'][f'{col}_ac{w}'] = s.rolling(w, min_periods=1).sum().shift(1)
+        elif col.startswith('tmed'):
+            out['clima_t'][f'{col}_anom'] = s.rolling(7, min_periods=1).mean().shift(1) - s.rolling(60, min_periods=1).mean().shift(1)
+    out['reg_sem'], out['clima_lp'] = {}, {}
+    for r in REGIONES:
+        x = d[f'precio_{r}']  # observado, sin imputar
+        for k in range(4):
+            s = 1 + 7 * k
+            out['reg_sem'][f'{r}_sem{k + 1}'] = x.rolling(7, min_periods=1).mean().shift(s)
+            out['reg_sem'][f'{r}_n{k + 1}'] = x.notna().astype(float).rolling(7).sum().shift(s)
+        out['reg_sem'][f'{r}_dif_lima'] = out['reg_sem'][f'{r}_sem1'] - lima.rolling(7, min_periods=1).mean().shift(1)
+    for r in REGIONES:
+        P = c[f'precip_{r}'].reset_index(drop=True).set_axis(d.index)
+        Tm = c[f'tmed_{r}'].reset_index(drop=True).set_axis(d.index)
+        Tn = c[f'tmin_{r}'].reset_index(drop=True).set_axis(d.index)
+        for w in (30, 90, 180):
+            acum = P.rolling(w, min_periods=w // 2).sum()
+            out['clima_lp'][f'{r}_p{w}_anom'] = (acum - P.rolling(365, min_periods=180).mean() * w).shift(1)
+            out['clima_lp'][f'{r}_t{w}_anom'] = (Tm.rolling(w, min_periods=w // 2).mean() - Tm.rolling(365, min_periods=180).mean()).shift(1)
+        for w in (30, 90):
+            out['clima_lp'][f'{r}_helada{w}'] = (Tn <= 2).astype(float).rolling(w, min_periods=w // 2).sum().shift(1)
+        out['clima_lp'][f'{r}_secos30'] = (P < 1).astype(float).rolling(30, min_periods=15).sum().shift(1)
+    return {k: {n: v.to_numpy(float)[idx] for n, v in g.items()} for k, g in out.items()}
 
 
 def conjunto(periodo):

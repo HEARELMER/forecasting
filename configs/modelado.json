@@ -3,6 +3,8 @@
   "horizonte": 7,
   "contexto_minimo": 180,
   "k_knn": 10,
+  "imputacion": "ultimo",
+  "limpiar_atipicos": true,
   "semillas": [20261028, 20261029, 20261030],
   "grupos": ["A", "B", "C", "Cp", "Ct"],
   "inicio": "2015-01-02",
@@ -13,6 +15,6 @@
   ],
   "final": {"nombre": "retrospectiva", "corte": "2024-06-18", "fin": "2026-10-24"},
   "nbeatsx": {"max_pasos": 600, "batch": 128, "validar_cada": 25, "paciencia": 6, "min_mejora": 1e-05, "lr": 0.001, "weight_decay": 0.0001},
-  "xgboost": {"max_depth": 3, "learning_rate": 0.05, "n_estimators": 800, "early_stopping": 30, "subsample": 0.8, "colsample_bytree": 0.8},
+  "xgboost": {"variables_extra": false, "semanal": false, "max_depth": 3, "learning_rate": 0.05, "n_estimators": 800, "early_stopping": 30, "subsample": 0.8, "colsample_bytree": 0.8},
   "arimax": {"order": [1, 0, 0], "seasonal_order": [1, 0, 0, 7], "rezago_exogenas": 8, "reestimar_cada": 180, "maxiter": 300}
 }

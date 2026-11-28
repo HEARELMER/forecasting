@@ -1,3 +1,0 @@
-hasta ahora ya entrené los modelos pero solo con datos de preciso hsiotricos, precios regionales, ahora quiero aumentar las preciipitaciones, temepartura para las zonas productoras, que tmabien ya lso tengo seleccionados  en @zonas_productoras_2025.ipynb
-
-ahora quiero que te conectes con la api de nasa power para descargar esos datos y seguir los pasos de entrenamineto primero seria poenr los datos en raw , luego rpocesarlos hasta tenr el moel oentrenado.

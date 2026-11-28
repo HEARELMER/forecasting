@@ -14,8 +14,25 @@ CFG = dm.CFG['xgboost']
 def matriz(v, grupo, stats):
     n = len(v['y'])
     base = [v['lima_hist']]
+    if CFG.get('semanal'):
+        e = v['extra']
+        sel = ['lima'] + (['reg_sem'] if grupo != 'A' else []) + (['clima_lp'] if grupo in ('C', 'Cp', 'Ct') else [])
+        base += [np.stack(list(e[g].values()), 1) for g in sel]
+        if grupo in ('Cp', 'Ct'):  # solo precipitación o solo temperatura/heladas
+            e = e['clima_lp']
+            base.pop()
+            base.append(np.stack([v_ for k_, v_ in e.items() if (('_p' in k_ or 'secos' in k_) if grupo == 'Cp' else ('_t' in k_ or 'helada' in k_))], 1))
+        base += [v['ultimo_lima'][:, None]]
+        x = np.concatenate(base, 1).astype(np.float32)
+        return np.concatenate([np.concatenate([x, v['cal_fut'][:, p, :], np.full((n, 1), p)], 1) for p in range(dm.H)], 0)
     if grupo != 'A':
         base += [v['reg_hist'].reshape(n, -1), v['obs_reg_hist'].reshape(n, -1), v['imp_reg_hist'].reshape(n, -1)]
+        if v['dias_reg_hist'] is not None:
+            base += [v['dias_reg_hist'][:, -1, :]]
+    if CFG.get('variables_extra'):
+        e = v['extra']
+        grupos = ['lima'] + (['reg'] if grupo != 'A' else []) + (['clima_p'] if grupo in ('C', 'Cp') else []) + (['clima_t'] if grupo in ('C', 'Ct') else [])
+        base += [np.stack(list(e[g].values()), 1) for g in grupos if e[g]]
     base += [dm.seleccion_clima(v, grupo, stats).reshape(n, -1), v['ultimo_lima'][:, None]]
     x = np.concatenate(base, 1).astype(np.float32)
     filas = [np.concatenate([x, v['cal_fut'][:, p, :], np.full((n, 1), p)], 1) for p in range(dm.H)]

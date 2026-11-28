@@ -4,8 +4,9 @@
 
 Pipeline reconstruido desde cero con salida D…D+6 y entrada D−14…D−1. Modelos: persistencia, ARIMAX, XGBoost y NBEATSx (3 semillas) en cinco escenarios (A, B, C, Cp, Ct). Código en `src/`, configuración en `configs/modelado.json`, notebooks 01–07 y resultados en `reports/resultados` y `data/processed/predicciones`.
 Los resultados anteriores (puente D+1…D+7, 90 días, etc.) se eliminaron; existe un respaldo comprimido fuera del repositorio.
-Resultado principal: ningún modelo ni escenario supera de forma consistente a la persistencia en el tramo final; el clima no aporta una mejora sostenida. El tramo final ya fue consultado varias veces.
-Pendiente: actualizar el artículo con este diseño.
+Resultado principal: ningún modelo ni escenario supera de forma significativa a la persistencia en el tramo final; el clima no aporta una mejora sostenida. El tramo final ya fue consultado varias veces.
+Actualización (2026-11): el pipeline final imputa los precios regionales con el último valor observado (KNN reconstruía 2 a 4 veces peor), pasa a faltante 11 atípicos con una regla causal y añade el modelo XGBoost dedicado por día (notebook 08). Se probaron además horizontes de 15 y 30 días y historiales de 28 y 56 días (`src/experimentos.py`). Detalle, tablas y limitaciones en `reports/informe_modelado.md`. La frecuencia sigue siendo diaria; lo semanal fue solo una prueba de sensibilidad apagada.
+Pendiente: actualizar el artículo con este diseño; verificar la fuente de precios y completar la selección de zonas productoras.
 
 ## Propósito de este archivo
 
