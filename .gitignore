@@ -36,6 +36,3 @@ data/interim/clima/clima_distrital_diario.csv
 models/
 data/processed/predicciones/
 
-# Presentaciones locales
-reports/presentacion/
-/reports/presentacion_docente/

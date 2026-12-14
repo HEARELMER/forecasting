@@ -43,21 +43,29 @@ def objetivo(v):
     return np.concatenate([v['y'][:, p] - v['ultimo_lima'] for p in range(dm.H)])
 
 
-def ajustar(tr, va, grupo, stats, semilla, n_arboles=None):
+def _params(semilla):
+    return dict(objective='reg:absoluteerror', max_depth=CFG['max_depth'], learning_rate=CFG['learning_rate'],
+                subsample=CFG['subsample'], colsample_bytree=CFG['colsample_bytree'], random_state=semilla,
+                tree_method='hist', n_jobs=4)
+
+
+def ajustar(tr, grupo, stats, semilla):
+    """Árboles = mediana de la parada temprana en varias validaciones internas (últimos días del entrenamiento);
+    el modelo final se entrena con todo el entrenamiento. La evaluación nunca interviene en esa elección."""
+    ns = []
+    for ajuste, valid in dm.internas(tr):
+        x, y = matriz(ajuste, grupo, stats), objetivo(ajuste)
+        xv, yv = matriz(valid, grupo, stats), objetivo(valid)
+        ok, okv = np.isfinite(y), np.isfinite(yv)
+        m = xgb.XGBRegressor(n_estimators=CFG['n_estimators'], early_stopping_rounds=CFG['early_stopping'], **_params(semilla))
+        m.fit(x[ok], y[ok], eval_set=[(xv[okv], yv[okv])], verbose=False)
+        ns.append(m.best_iteration + 1)
+    n = int(np.median(ns))
     x, y = matriz(tr, grupo, stats), objetivo(tr)
     ok = np.isfinite(y)
-    params = dict(objective='reg:absoluteerror', max_depth=CFG['max_depth'], learning_rate=CFG['learning_rate'],
-                  subsample=CFG['subsample'], colsample_bytree=CFG['colsample_bytree'], random_state=semilla,
-                  tree_method='hist', n_jobs=4)
-    if n_arboles is None:
-        xv, yv = matriz(va, grupo, stats), objetivo(va)
-        okv = np.isfinite(yv)
-        m = xgb.XGBRegressor(n_estimators=CFG['n_estimators'], early_stopping_rounds=CFG['early_stopping'], **params)
-        m.fit(x[ok], y[ok], eval_set=[(xv[okv], yv[okv])], verbose=False)
-        return m, m.best_iteration + 1
-    m = xgb.XGBRegressor(n_estimators=n_arboles, **params)
+    m = xgb.XGBRegressor(n_estimators=n, **_params(semilla))
     m.fit(x[ok], y[ok], verbose=False)
-    return m, n_arboles
+    return m, n
 
 
 def predecir(m, v, grupo, stats):
@@ -69,15 +77,16 @@ def correr(grupos=None):
     warnings.filterwarnings('ignore')
     salidas, ajustes = [], []
     for grupo in grupos or dm.CFG['grupos']:
-        arboles = []
         for p in dm.periodos():
-            tr, ev, st = dm.conjunto(p)
-            final = p['nombre'] == 'retrospectiva'
-            for s in dm.CFG['semillas']:
-                m, n = ajustar(tr, ev, grupo, st, s, int(np.median(arboles)) if final else None)
-                if not final:
-                    arboles.append(n)
-                salidas.append(me.tabla(ev, predecir(m, ev, grupo, st), 'XGBoost', grupo, p['nombre'], s))
-                ajustes.append(dict(grupo=grupo, periodo=p['nombre'], semilla=s, arboles=n))
+            partes = {s: [] for s in dm.CFG['semillas']}
+            for b in dm.bloques(p):
+                tr, ev, st = dm.conjunto(b)
+                if not len(ev['y']):
+                    continue
+                for s in dm.CFG['semillas']:
+                    m, n = ajustar(tr, grupo, st, s)
+                    partes[s].append(me.tabla(ev, predecir(m, ev, grupo, st), 'XGBoost', grupo, p['nombre'], s))
+                    ajustes.append(dict(grupo=grupo, periodo=p['nombre'], corte=b['corte'], semilla=s, arboles=n))
+            salidas += [x for v in partes.values() for x in v]
             print('XGBoost', grupo, p['nombre'], flush=True)
     return pd.concat(salidas, ignore_index=True), pd.DataFrame(ajustes)

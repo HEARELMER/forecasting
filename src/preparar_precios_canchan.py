@@ -10,9 +10,6 @@ import re
 
 import holidays
 from holidays.constants import PUBLIC
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -249,42 +246,10 @@ def describir_cobertura(alineados):
     return pd.DataFrame(filas)
 
 
-def graficar_lima(train, test):
-    fig, ax = plt.subplots(figsize=(12, 4))
-    for nombre, parte, color in [('Entrenamiento', train, '#126782'), ('Prueba (descriptiva)', test, '#d97706')]:
-        serie = parte.set_index('fecha').precio_lima.asfreq('D')
-        ax.plot(serie.index, serie, label=nombre, color=color, linewidth=.8)
-    ax.axvline(test.fecha.min(), color='black', ls='--', lw=1, label=f'Inicio test: {test.fecha.min():%Y-%m-%d}')
-    ax.set(title='Papa Canchán · Lima · separación cronológica 80/20', xlabel='Fecha', ylabel='Precio promedio (S/ por kg)*')
-    ax.legend(loc='upper left'); fig.autofmt_xdate(); fig.tight_layout(rect=(0, .05, 1, 1))
-    fig.text(.02, .015, '* Unidad de Lima y moneda confirmadas por el usuario; establecimiento pendiente.', fontsize=8)
-    return fig
-
-
-def graficar_cobertura(alineados, cobertura):
-    fig2, axes = plt.subplots(2, 1, figsize=(12, 6), sharex=True)
-    for region in ('ayacucho', 'junin', 'huanuco'):
-        serie = alineados.set_index('fecha')[f'precio_{region}'].asfreq('D')
-        axes[0].plot(serie.index, serie, marker='.', markersize=1, lw=.4, label=region.title())
-    axes[0].set(title='Promedios mayoristas regionales por kg · sin imputar', ylabel='S/ por kg*'); axes[0].legend()
-    matriz = cobertura[[f'hay_precio_valido_{r}' for r in FUENTES]].to_numpy().T
-    axes[1].imshow(matriz, aspect='auto', interpolation='nearest', cmap='Blues', vmin=0, vmax=1,
-        extent=[matplotlib.dates.date2num(cobertura.fecha.min()), matplotlib.dates.date2num(cobertura.fecha.max()), 3.5, -.5])
-    axes[1].set_yticks(range(4), list(FUENTES)); axes[1].xaxis_date()
-    axes[1].set(title='Cobertura diaria completa: azul = precio válido, blanco = ausencia', xlabel='Fecha')
-    fig2.autofmt_xdate(); fig2.tight_layout(rect=(0, .04, 1, 1))
-    fig2.text(.02, .015, '* Equivalencias de masa verificadas en los reportes; moneda confirmada por el usuario.', fontsize=8)
-    return fig2
-
-
-def graficar(alineados, cobertura, train, test):
-    return graficar_lima(train, test), graficar_cobertura(alineados, cobertura)
-
-
 def exportar(root, fuentes, metadatos, auditoria, auditoria_precios, extremos, semanas,
              alineados, calendario, feriados, train, test, resumen, cobertura):
     interim, processed, reportes = root/'data/interim', root/'data/processed', root/'reports'
-    for directory in [interim, processed, reportes/'figures']:
+    for directory in [interim, processed]:
         directory.mkdir(parents=True, exist_ok=True)
     def guardar(df, path):
         df.to_csv(path, index=False, date_format='%Y-%m-%d', encoding='utf-8', float_format='%.10g')
@@ -297,16 +262,12 @@ def exportar(root, fuentes, metadatos, auditoria, auditoria_precios, extremos, s
         guardar(df, interim/f'{nombre}.csv')
     guardar(train, processed/'train.csv'); guardar(test, processed/'test.csv')
     guardar(resumen, processed/'resumen_split.csv')
-    versiones = {p: importlib.metadata.version(p) for p in ['pandas', 'numpy', 'matplotlib', 'holidays', 'nbformat', 'nbclient', 'ipykernel']}
+    versiones = {p: importlib.metadata.version(p) for p in ['pandas', 'numpy', 'holidays', 'nbformat', 'nbclient', 'ipykernel']}
     metadata = {'fuentes': metadatos, 'versiones': versiones, 'python': platform.python_version(),
                 'semantica': CONFIRMACION_USUARIO, 'sin_imputacion_ni_escalado': True,
                 'unidad_salida': 'S/ por kg; moneda y mercado mayorista de Lima confirmados por usuario',
                 'calendario': {'pais': 'PE', 'idioma': 'es', 'categoria': PUBLIC, 'observed': False}}
     (interim/'metadatos_preparacion.json').write_text(json.dumps(metadata, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    fig, fig2 = graficar(alineados, calendario, train, test)
-    fig.savefig(reportes/'figures/lima_train_test.png', dpi=160)
-    fig2.savefig(reportes/'figures/regiones_cobertura.png', dpi=160)
-    plt.close(fig); plt.close(fig2)
     # Leer lo exportado confirma serialización, frontera y preservación de ausencias.
     recargados = [pd.read_csv(p, parse_dates=['fecha'], keep_default_na=False, na_values=['']) for p in [interim/'precios_canchan_diarios_alineados.csv', processed/'train.csv', processed/'test.csv']]
     verificar_split(*recargados)
@@ -463,11 +424,7 @@ Aserciones ejecutadas: fechas únicas y ascendentes; max(train) < min(test); con
 fechas compartidas; tamaños suman N; columnas idénticas; ningún objetivo ausente; concatenar
 train/test reconstruye exactamente la tabla. También se vuelven a leer los CSV exportados
 y se comprueba la invariancia de los raw mediante SHA-256. El test se reserva para evaluación
-final: los gráficos y tablas presentes son únicamente descriptivos.
-
-![Lima: train/test](figures/lima_train_test.png)
-
-![Regiones y cobertura](figures/regiones_cobertura.png)
+final: las tablas presentes son únicamente descriptivas.
 
 ## Próximos pasos y límites
 

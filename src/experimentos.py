@@ -87,6 +87,24 @@ def horizontes(H, L, grupos=('A', 'Ct', 'C')):
     print(pd.DataFrame(resumen).round(4).to_string(index=False))
 
 
+def inicio_entrenamiento(inicios=('2015-01-02', '2018-01-01', '2020-01-01', '2022-01-01'), grupos=('A', 'B', 'C', 'Cp')):
+    """XGBoost dedicado entrenado desde distintos años de inicio; la evaluación no cambia."""
+    import modelo_xgboost_dedicado as xd
+    warnings.filterwarnings('ignore')
+    filas = []
+    for ini in inicios:
+        dm.CFG['inicio'] = ini
+        px, _ = xd.correr(list(grupos))
+        px = px.dropna(subset=['real'])
+        px['fase'] = np.where(px.periodo.eq('retrospectiva'), 'retrospectiva', 'validacion')
+        px['e'] = (px.real - px.prediccion).abs()
+        for (grupo, fase), g in px.groupby(['grupo', 'fase']):
+            filas.append(dict(inicio=ini, grupo=grupo, fase=fase, MAE=g.e.mean(), n=len(g)))
+    t = pd.DataFrame(filas)
+    t.to_csv(SALIDA / 'inicio_entrenamiento_xgboost.csv', index=False)
+    print(t.pivot_table(index=['fase', 'grupo'], columns='inicio', values='MAE').round(4).to_string())
+
+
 def bootstrap_bloques(d, bloque=14, B=2000, semilla=0):
     """IC 95 % de la media de d con bootstrap de bloques móviles (conserva la autocorrelación por ventanas solapadas)."""
     d = np.asarray(d)
@@ -158,6 +176,8 @@ if __name__ == '__main__':
     SALIDA.mkdir(parents=True, exist_ok=True)
     if sys.argv[1] == 'imputacion':
         imputacion()
+    elif sys.argv[1] == 'inicio':
+        inicio_entrenamiento()
     elif sys.argv[1] == 'escenarios':
         escenarios()
     elif sys.argv[1] == 'efecto_imputacion':

@@ -99,31 +99,35 @@ def entrenar(tr, va, grupo, semilla, pasos_fijos=None):
     return modelo, dict(paso_elegido=paso_mejor if pasos_fijos is None else pasos_fijos, segundos=time.perf_counter() - t0)
 
 
-def correr(grupos=None, guardar_modelos=True):
+def correr(grupos=None, guardar_modelos=False):
     logging.getLogger('lightning.fabric.utilities.seed').setLevel(logging.ERROR)
     logging.getLogger('pytorch_lightning.utilities.seed').setLevel(logging.ERROR)
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     warnings.filterwarnings('ignore')
     carpeta = dm.ROOT / 'models/nbeatsx'
-    carpeta.mkdir(parents=True, exist_ok=True)
+    if guardar_modelos:
+        carpeta.mkdir(parents=True, exist_ok=True)
     salidas, ajustes = [], []
     for grupo in grupos or dm.CFG['grupos']:
-        pasos = []
         for p in dm.periodos():
-            tr, ev, st = dm.conjunto(p)
-            final = p['nombre'] == 'retrospectiva'
-            ttr, tev = tensores(tr, grupo, st), tensores(ev, grupo, st)
-            if grupo == dm.CFG['grupos'][0]:
-                salidas.append(me.tabla(ev, me.persistencia(ev), 'Persistencia', 'ref', p['nombre']))
-            for s in dm.CFG['semillas']:
-                modelo, info = entrenar(ttr, None if final else tev, grupo, s, int(np.median(pasos)) if final else None)
-                if not final:
-                    pasos.append(info['paso_elegido'])
-                pred = predecir(modelo, tev)
-                salidas.append(me.tabla(ev, pred, 'NBEATSx', grupo, p['nombre'], s))
-                ajustes.append(dict(grupo=grupo, periodo=p['nombre'], semilla=s, **info))
-                if guardar_modelos:
-                    torch.save(modelo.state_dict(), carpeta / f"{p['nombre']}_{grupo}_s{s}.pt")
-                print('NBEATSx', grupo, p['nombre'], s, info['paso_elegido'], flush=True)
+            partes = {s: [] for s in dm.CFG['semillas']}
+            for b in dm.bloques(p):
+                tr, ev, st = dm.conjunto(b)
+                if not len(ev['y']):
+                    continue
+                internas = [(tensores(a, grupo, st), tensores(v, grupo, st)) for a, v in dm.internas(tr)]
+                ttr, tev = tensores(tr, grupo, st), tensores(ev, grupo, st)
+                if grupo == dm.CFG['grupos'][0]:
+                    salidas.append(me.tabla(ev, me.persistencia(ev), 'Persistencia', 'ref', p['nombre']))
+                for s in dm.CFG['semillas']:
+                    # los pasos se eligen con la validación interna; el modelo final usa todo el entrenamiento
+                    pasos = int(np.median([entrenar(ta, tv, grupo, s)[1]['paso_elegido'] for ta, tv in internas]))
+                    modelo, info = entrenar(ttr, None, grupo, s, pasos)
+                    partes[s].append(me.tabla(ev, predecir(modelo, tev), 'NBEATSx', grupo, p['nombre'], s))
+                    ajustes.append(dict(grupo=grupo, periodo=p['nombre'], corte=b['corte'], semilla=s, **info))
+                    if guardar_modelos:
+                        torch.save(modelo.state_dict(), carpeta / f"{p['nombre']}_{b['corte']}_{grupo}_s{s}.pt")
+            salidas += [x for v in partes.values() for x in v]
+            print('NBEATSx', grupo, p['nombre'], flush=True)
     return pd.concat(salidas, ignore_index=True), pd.DataFrame(ajustes)

@@ -151,11 +151,13 @@ def periodos():
     return lista + [dict(CFG['final'])]
 
 
-def indices_origen(fechas, desde, hasta):
-    """Origenes D con D>=desde y último objetivo D+H-1<=hasta, con contexto mínimo."""
+def indices_origen(fechas, desde, hasta, origen_max=None):
+    """Origenes D con D>=desde y último objetivo D+H-1<=hasta, con contexto mínimo (y D<=origen_max si se da)."""
     f = pd.DatetimeIndex(fechas)
     i = np.arange(CFG['contexto_minimo'], len(f) - H + 1)
     ok = (f[i] >= pd.Timestamp(desde)) & (f[i + H - 1] <= pd.Timestamp(hasta))
+    if origen_max is not None:
+        ok &= f[i] <= pd.Timestamp(origen_max)
     return i[ok]
 
 
@@ -222,12 +224,56 @@ def variables_extra(d, idx):
     return {k: {n: v.to_numpy(float)[idx] for n, v in g.items()} for k, g in out.items()}
 
 
+def bloques(periodo):
+    """Reajuste periódico: divide un periodo en tramos de `reajustar_cada` días. En cada tramo el modelo se reentrena con
+    todo lo observado hasta su corte y pronostica los orígenes del tramo (como se haría en operación)."""
+    paso = CFG.get('reajustar_cada')
+    fin = pd.Timestamp(periodo['fin'])
+    corte = pd.Timestamp(periodo['corte'])
+    if not paso:
+        return [dict(periodo)]
+    lista = []
+    while corte < fin:
+        tope = min(corte + pd.Timedelta(days=paso), fin)
+        lista.append(dict(nombre=periodo['nombre'], corte=str(corte.date()), fin=periodo['fin'], origen_max=str(tope.date())))
+        corte = tope
+    return lista
+
+
+def recortar(v, mascara, n=None):
+    """Subconjunto de ventanas (filas con mascara verdadera); deja intactas las listas y los None."""
+    n = len(v['y']) if n is None else n
+    return {k: recortar(x, mascara, n) if isinstance(x, dict) else
+            (x[mascara] if isinstance(x, np.ndarray) and len(x) == n else x) for k, x in v.items()}
+
+
+def internas(tr, k=None):
+    """`k` particiones internas consecutivas hacia atrás (ajuste, validación) para elegir árboles o pasos sin mirar la
+    evaluación. Cada validación dura `validacion_interna` días; el ajuste termina H días antes para que los
+    objetivos no se solapen. Elegir con la mediana de varias ventanas es más estable que con una sola."""
+    k = k or CFG.get('particiones_internas', 1)
+    f = pd.DatetimeIndex(tr['fecha_emision'])
+    dias = pd.Timedelta(days=CFG['validacion_interna'])
+    salida = []
+    for j in range(k):
+        fin = f.max() - j * dias
+        inicio = fin - dias + pd.Timedelta(days=1)
+        ajuste, valid = f <= inicio - pd.Timedelta(days=H), (f >= inicio) & (f <= fin)
+        if ajuste.sum() >= 365 and valid.any():
+            salida.append((recortar(tr, ajuste), recortar(tr, valid)))
+    return salida
+
+
+def interna(tr):
+    return internas(tr, 1)[0]
+
+
 def conjunto(periodo):
     """Ventanas de entrenamiento y de evaluación de un periodo, sin mirar más allá del corte."""
     corte = periodo['corte']
     d = diario_imputado(corte)
     tr = ventanas(d, indices_origen(d.fecha, CFG['inicio'], corte))
-    ev = ventanas(d, indices_origen(d.fecha, pd.Timestamp(corte) + pd.Timedelta(days=1), periodo['fin']))
+    ev = ventanas(d, indices_origen(d.fecha, pd.Timestamp(corte) + pd.Timedelta(days=1), periodo['fin'], periodo.get('origen_max')))
     stats = clima().loc[:pd.Timestamp(corte)].agg(['mean', 'std'])
     return tr, ev, stats
 

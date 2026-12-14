@@ -4,9 +4,6 @@ import csv,hashlib,json,os,platform,re,unicodedata,importlib.metadata
 os.environ.setdefault('MPLCONFIGDIR','/tmp/canchan-matplotlib')
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/select/DATA_PERFIL_PRODUCTIVO/analisis_2025'
@@ -164,21 +161,6 @@ def run(umbral=.70):
     # Gráficos diagnósticos: máximo individual, NO suma de filas ambiguas ni ranking anual.
     peaks=d.groupby(['departamento','provincia','distrito','ubigeo']).PRODUCCION_numero.max().reset_index(name='maximo_registro_individual')
     save(peaks,'maximos_individuales_diagnostico.csv')
-    fig,axes=plt.subplots(1,3,figsize=(16,6),constrained_layout=True)
-    for ax,dep in zip(axes,DEPS):
-        sub=peaks[peaks.departamento.eq(dep)].sort_values(['maximo_registro_individual','ubigeo'],ascending=[False,True]).head(10).sort_values('maximo_registro_individual')
-        ax.barh(sub.distrito+' ['+sub.ubigeo+']',sub.maximo_registro_individual,color='#497c9c')
-        ax.set(title=dep,xlabel='Máximo de una fila de PRODUCCION\n(unidad del CSV sin confirmar)')
-    fig.suptitle('2025 · Diagnóstico provisional: mayores registros individuales\nNO es producción anual, ranking anual ni selección territorial',fontsize=13)
-    fig.savefig(OUT/'barras_diagnostico_2025.png',dpi=150);plt.close(fig)
-    fig,axes=plt.subplots(1,3,figsize=(15,5),constrained_layout=True)
-    for ax,dep in zip(axes,DEPS):
-        cov=ranking[ranking.departamento.eq(dep)].sort_values(['meses_con_produccion_informada','ubigeo'])
-        matrix=grid[grid.departamento.eq(dep)].pivot(index='ubigeo',columns='mes',values='produccion_informada').loc[cov.ubigeo]
-        ax.imshow(matrix.to_numpy(int),aspect='auto',cmap='Blues',vmin=0,vmax=1,interpolation='nearest')
-        ax.set(title=f'{dep}: {len(cov)} distritos',xlabel='Mes de 2025',ylabel='Distritos (ordenados por cobertura)');ax.set_xticks(range(12),range(1,13));ax.set_yticks([])
-    fig.suptitle('Cobertura distrital: azul = al menos una producción informada; blanco = ninguna\nUna categoría informada no acredita totalidad de categorías o sectores')
-    fig.savefig(OUT/'cobertura_mensual_distritos_2025.png',dpi=150);plt.close(fig)
     # No se materializa zonas_seleccionadas...: no hay selección defendible.
     selected=pd.DataFrame(columns=['departamento','provincia','distrito','ubigeo','produccion_anual','participacion','porcentaje_acumulado','meses_con_produccion_informada'])
     assert not (DATA/'zonas_seleccionadas_papa_2025.csv').exists(),'Existe una selección previa que debe auditarse antes de continuar'
@@ -210,7 +192,7 @@ def run(umbral=.70):
     js(OUT/'verificacion.json',dict(origen_sha256_antes=meta['sha256'],origen_sha256_despues=sha(locate()),archivos_anteriores_verificados=len(previous),archivos_anteriores_intactos=True,
         solo_2025=True,ubigeo_seis_digitos=True,grilla_distrital_12_meses=True,conflictos_sin_sumar=True,seleccion_bloqueada_correctamente=True,
         prueba_umbral_y_empates='Ejemplo artificial explícito de control aprobado; no usado como resultado',
-        versiones={m:importlib.metadata.version(m) for m in ['pandas','numpy','matplotlib','nbformat','nbclient','ipykernel']},python=platform.python_version(),codigo_sha256=sha(Path(__file__))))
+        versiones={m:importlib.metadata.version(m) for m in ['pandas','numpy','nbformat','nbclient','ipykernel']},python=platform.python_version(),codigo_sha256=sha(Path(__file__))))
     report(summary,regional)
     return dict(datos=d,ranking=ranking,regional=regional,categorias=categories,seleccionadas=selected,resumen=summary)
 
